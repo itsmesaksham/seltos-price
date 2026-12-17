@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seltos HTX(A) iVT price</title>
+<style>
+:root { --bg:#eceef1; --card:#fff; --fg:#15181d; --muted:#5b6370; --line:#d3d8df; --accent:#1d4fd7; --good:#1b7a3e; color-scheme:light; }
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#111317; --card:#1a1d23; --fg:#eef0f3; --muted:#9aa3b0; --line:#2d323a; --accent:#7fa2ff; --good:#5fd08a; color-scheme:dark; }
+}
+* { box-sizing:border-box; }
+body { margin:0; padding:24px 16px 40px; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:680px; margin:0 auto; }
+h1 { font-size:24px; margin:0 0 16px; }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+td { padding:9px 6px; border-top:1px solid var(--line); vertical-align:top; }
+tr:first-child td { border-top:0; }
+td:first-child { width:40px; padding-left:14px; }
+td:last-child { width:142px; padding-right:14px; text-align:right; white-space:nowrap; }
+input[type=checkbox] { width:18px; height:18px; margin:0; accent-color:var(--accent); flex:none; transform:translateY(3px); }
+input[type=number] { width:104px; padding:4px 6px; font:inherit; text-align:right; font-variant-numeric:tabular-nums; color:inherit; background:transparent; border:1px solid var(--line); border-radius:6px; appearance:textfield; -moz-appearance:textfield; }
+input[type=number]::-webkit-inner-spin-button { appearance:none; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+small { display:block; color:var(--muted); font-size:13px; }
+.itemrow td { border-top:0; padding-top:0; }
+.itemrow td:last-child { text-align:left; width:auto; white-space:normal; }
+.items { list-style:none; margin:0; padding:0 0 0 12px; border-left:2px solid var(--line); }
+.items label { display:flex; gap:10px; padding:4px 0; align-items:baseline; }
+.items label span:nth-last-child(1) { margin-left:auto; }
+#disc { width:56px; }
+.off > td > label, .off + .itemrow .items, .off #acc, .off input[type=number], .off .sign { opacity:.45; }
+.minus .sign, .minus input[type=number] { color:var(--good); }
+.sub td { font-weight:600; background:color-mix(in srgb, var(--line) 35%, transparent); }
+.sub td:last-child, #total, .num { font-variant-numeric:tabular-nums; }
+.total { position:sticky; bottom:0; margin-top:12px; background:var(--card); border:2px solid var(--accent); border-radius:10px; padding:12px 14px; }
+.total div { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+#total { font-size:28px; font-weight:700; white-space:nowrap; }
+#nojs { margin:0 0 12px; color:var(--muted); }
+button { font:inherit; margin-top:12px; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:inherit; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>Seltos HTX(A) petrol iVT: on-road price</h1>
+<noscript><p id="nojs">Preview only: totals will not update here. On Android, open this file in Chrome to change numbers.</p></noscript>
+<form id="f" autocomplete="off">
+
+<table>
+<tbody id="rows"><tr id="ex-r" class="">
+      <td><input type="checkbox" id="ex-c" checked="" disabled=""></td>
+      <td><label for="ex-c">Ex-showroom price<small id="ex-n"></small></label></td>
+      <td><span class="sign"></span> <input type="number" id="ex" min="0" aria-label="Ex-showroom price amount" value="1831900"></td></tr><tr id="cash-r" class="minus">
+      <td><input type="checkbox" id="cash-c" checked=""></td>
+      <td><label for="cash-c">Cash discount<small id="cash-n">The sheet with warranty and accessories says 24,473</small></label></td>
+      <td><span class="sign">−</span> <input type="number" id="cash" min="0" aria-label="Cash discount amount" value="24371"></td></tr><tr id="kia-r" class="minus">
+      <td><input type="checkbox" id="kia-c" checked=""></td>
+      <td><label for="kia-c">Scrappage discount from Kia<small id="kia-n">Not confirmed yet</small></label></td>
+      <td><span class="sign">−</span> <input type="number" id="kia" min="0" aria-label="Scrappage discount from Kia amount" value="20000"></td></tr><tr class="sub"><td></td><td>Car price after discounts<small id="car-n"></small></td><td id="car">₹17,87,529</td></tr><tr id="tax-r" class="">
+      <td><input type="checkbox" id="tax-c" checked=""></td>
+      <td><label for="tax-c">Road tax (11%)<small id="tax-n">11% of ex-showroom</small></label></td>
+      <td><span class="sign"></span> <input type="number" id="tax" min="0" aria-label="Road tax (11%) amount" value="201509"></td></tr><tr id="fees-r" class="">
+      <td><input type="checkbox" id="fees-c" checked=""></td>
+      <td><label for="fees-c">Registration fees<small id="fees-n">0.25% of ex-showroom</small></label></td>
+      <td><span class="sign"></span> <input type="number" id="fees" min="0" aria-label="Registration fees amount" value="4500"></td></tr><tr id="rebate-r" class="minus">
+      <td><input type="checkbox" id="rebate-c" checked=""></td>
+      <td><label for="rebate-c">Scrappage rebate on road tax<small id="rebate-n">Not confirmed yet</small></label></td>
+      <td><span class="sign">−</span> <input type="number" id="rebate" min="0" aria-label="Scrappage rebate on road tax amount" value="30226"></td></tr><tr class="sub"><td></td><td>Total registration<small id="regnet-n">9.60% of ex-showroom</small></td><td id="regnet">₹1,75,783</td></tr><tr id="tcs-r" class="">
+      <td><input type="checkbox" id="tcs-c" checked=""></td>
+      <td><label for="tcs-c">TCS (1%)<small id="tcs-n">Comes back as tax credit if billed to your PAN</small></label></td>
+      <td><span class="sign"></span> <input type="number" id="tcs" min="0" aria-label="TCS (1%) amount" value="18319"></td></tr><tr id="ins-r" class="">
+      <td><input type="checkbox" id="ins-c" checked=""></td>
+      <td><label for="ins-c">Insurance (1+3)<small id="ins-n">Dealer quote. Tata AIG online: 34,379 to 44,055 for 1+3, or 61,052 to 80,321 for 3+3</small></label></td>
+      <td><span class="sign"></span> <input type="number" id="ins" min="0" aria-label="Insurance (1+3) amount" value="52953"></td></tr><tr id="tag-r" class="">
+      <td><input type="checkbox" id="tag-c" checked=""></td>
+      <td><label for="tag-c">FASTag<small id="tag-n"></small></label></td>
+      <td><span class="sign"></span> <input type="number" id="tag" min="0" aria-label="FASTag amount" value="800"></td></tr><tr id="ew-r" class="">
+      <td><input type="checkbox" id="ew-c" checked=""></td>
+      <td><label for="ew-c">Extended warranty<small id="ew-n">Ask which plan. 19,102 is full price for 5 years/1,20,000 km: ask for 20% off, about 15,280. Unlimited km lists at 23,877, so 19,102 for that is a real 20% off</small></label></td>
+      <td><span class="sign"></span> <input type="number" id="ew" min="0" aria-label="Extended warranty amount" value="19102"></td></tr><tr id="acc-r" class="">
+      <td><input type="checkbox" id="acc-c" checked=""></td>
+      <td><label for="acc-c">Accessories<small id="acc-n"></small></label></td>
+      <td><span id="acc" class="num">₹9,445</span></td></tr><tr class="itemrow"><td></td><td colspan="2"><ul class="items"><li><label><input type="checkbox" id="item0" checked=""><span>5D cabin mats</span><span class="num">₹4,499</span></label></li><li><label><input type="checkbox" id="item1" checked=""><span>3D boot mat</span><span class="num">₹2,999</span></label></li><li><label><input type="checkbox" id="item2" checked=""><span>Mud flaps</span><span class="num">₹699</span></label></li><li><label><input type="checkbox" id="item3" checked=""><span>Door edge guards</span><span class="num">₹449</span></label></li><li><label><input type="checkbox" id="item4" checked=""><span>Screen protector</span><span class="num">₹799</span></label></li>
+  <li><label for="disc"><span>Discount</span><span><input type="number" id="disc" min="0" max="100" value="0"> %</span></label></li></ul></td></tr></tbody>
+</table>
+
+<div class="total" aria-live="polite">
+  <div><span>Final on-road price</span><span id="total">₹20,63,931</span></div>
+  <div><small>If scrappage is not approved</small><small class="num" id="noscrap">₹21,14,157</small></div>
+  <div><small>After claiming TCS back in your ITR</small><small class="num" id="net">₹20,45,612</small></div>
+</div>
+<button type="button" id="startOver">Reset</button>
+</form>
+</main>
+
+<script>
+const ROAD_TAX = 0.11, FEES = 4500, REBATE = 0.15;
+const ROWS = [
+  { id:'ex',     name:'Ex-showroom price', on:true, locked:true },
+  { id:'cash',   name:'Cash discount', on:true, minus:true, note:'The sheet with warranty and accessories says 24,473' },
+  { id:'kia',    name:'Scrappage discount from Kia', on:true, minus:true, note:'Not confirmed yet' },
+  { sub:'car',   name:'Car price after discounts' },
+  { id:'tax',    name:'Road tax (11%)', on:true, note:'11% of ex-showroom' },
+  { id:'fees',   name:'Registration fees', on:true },
+  { id:'rebate', name:'Scrappage rebate on road tax', on:true, minus:true, note:'Not confirmed yet' },
+  { sub:'regnet',name:'Total registration' },
+  { id:'tcs',    name:'TCS (1%)', on:true, note:'Comes back as tax credit if billed to your PAN' },
+  { id:'ins',    name:'Insurance (1+3)', on:true, note:'Dealer quote. Tata AIG online: 34,379 to 44,055 for 1+3, or 61,052 to 80,321 for 3+3' },
+  { id:'tag',    name:'FASTag', on:true },
+  { id:'ew',     name:'Extended warranty', on:true, note:'Ask which plan. 19,102 is full price for 5 years/1,20,000 km: ask for 20% off, about 15,280. Unlimited km lists at 23,877, so 19,102 for that is a real 20% off' },
+  { id:'acc',    name:'Accessories', on:true, items:true },
+];
+const ITEMS = [['5D cabin mats',4499], ['3D boot mat',2999], ['Mud flaps',699], ['Door edge guards',449], ['Screen protector',799]];
+const $ = id => document.getElementById(id);
+const inr = n => (n < 0 ? '−' : '') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
+
+const itemList = () => `<ul class="items">${ITEMS.map(([n, p], i) =>
+  `<li><label><input type="checkbox" id="item${i}" checked><span>${n}</span><span class="num">${inr(p)}</span></label></li>`).join('')}
+  <li><label for="disc"><span>Discount</span><span><input type="number" id="disc" min="0" max="100" value="0"> %</span></label></li></ul>`;
+
+$('rows').innerHTML = ROWS.map(r => r.sub
+  ? `<tr class="sub"><td></td><td>${r.name}<small id="${r.sub}-n"></small></td><td id="${r.sub}"></td></tr>`
+  : `<tr id="${r.id}-r" class="${r.minus ? 'minus' : ''}">
+      <td><input type="checkbox" id="${r.id}-c" ${r.on ? 'checked' : ''} ${r.locked ? 'disabled' : ''}></td>
+      <td><label for="${r.id}-c">${r.name}<small id="${r.id}-n">${r.note || ''}</small></label></td>
+      <td>${r.items ? '<span id="acc" class="num"></span>' : `<span class="sign">${r.minus ? '−' : ''}</span> <input type="number" id="${r.id}" min="0" aria-label="${r.name} amount">`}</td></tr>${r.items ? `<tr class="itemrow"><td></td><td colspan="2">${itemList()}</td></tr>` : ''}`).join('');
+
+function fillFromPrice() {
+  const ex = +$('ex').value;
+  $('tax').value = Math.round(ex * ROAD_TAX);
+  $('tcs').value = Math.round(ex * 0.01);
+  $('rebate').value = Math.round(ex * ROAD_TAX * REBATE);
+}
+function fillFixed() {
+  Object.entries({ ex:1831900, cash:24371, kia:20000, fees:FEES, ins:52953, tag:800, ew:19102 }).forEach(([k, v]) => $(k).value = v);
+}
+const val = id => $(id + '-c').checked ? +$(id).value || 0 : 0;
+function update() {
+  ROWS.filter(r => r.id).forEach(r => $(r.id + '-r').classList.toggle('off', !$(r.id + '-c').checked));
+  const ex = val('ex'), pct = n => ex ? (n / ex * 100).toFixed(2) + '% of ex-showroom' : '';
+  const car = ex - val('cash') - val('kia');
+  const reg = val('tax') + val('fees') - val('rebate');
+  const list = ITEMS.reduce((t, [, p], i) => t + ($('item' + i).checked ? p : 0), 0);
+  const disc = Math.min(100, Math.max(0, +$('disc').value || 0));
+  const net = Math.round(list * (1 - disc / 100)), acc = $('acc-c').checked ? net : 0;
+  const total = car + reg + ['tcs','ins','tag','ew'].reduce((s, k) => s + val(k), 0) + acc;
+  $('fees-n').textContent = pct(+$('fees').value);
+  $('car').textContent = inr(car);
+  $('acc').textContent = inr(net);
+  $('acc-n').textContent = disc ? `List price ${inr(list)}, you save ${inr(list - net)}` : '';
+  $('regnet').textContent = inr(reg);
+  $('regnet-n').textContent = pct(reg);
+  $('total').textContent = inr(total);
+  $('noscrap').textContent = inr(total + val('kia') + val('rebate'));
+  $('net').textContent = inr(total - val('tcs'));
+}
+$('f').addEventListener('input', e => {
+  if (e.target.id === 'ex') fillFromPrice();
+  update();
+});
+$('f').addEventListener('submit', e => e.preventDefault());
+$('startOver').addEventListener('click', () => { $('f').reset(); fillFixed(); fillFromPrice(); update(); });
+fillFixed(); fillFromPrice(); update();
+</script>
+</body>
+</html>
